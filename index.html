@@ -1,0 +1,2119 @@
+<!DOCTYPE html>
+<html lang="en" id="htmlRoot">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Mahesh Teddy Events – Mascot & Catering</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;600;700&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --gold: #E8A020;
+            --gold2: #FFD166;
+            --maroon: #7B0D1E;
+            --deep: #4A0010;
+            --orange: #C84B11;
+            --cream: #FFF9F0;
+            --white: #FFFFFF;
+            --dark: #1C0A0A;
+            --glass: rgba(255, 255, 255, 0.08);
+            --shadow: 0 20px 60px rgba(74, 0, 16, 0.35);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--cream);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        .tamil {
+            font-family: 'Noto Sans Tamil', sans-serif;
+        }
+
+        /* ── LANG TOGGLE ── */
+        .lang-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 36px;
+            background: var(--deep);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 0 5%;
+            z-index: 1001;
+            border-bottom: 1px solid rgba(232, 160, 32, 0.3);
+        }
+
+        .lang-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            background: none;
+            border: 1.5px solid var(--gold);
+            border-radius: 50px;
+            padding: 4px 14px;
+            color: var(--gold);
+            font-size: 0.78rem;
+            font-weight: 600;
+            transition: all 0.25s;
+            letter-spacing: 0.5px;
+        }
+
+        .lang-btn:hover {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        .lang-btn svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+
+        /* ── NAVBAR ── */
+        nav {
+            position: sticky;
+            top: 36px;
+            z-index: 999;
+            background: linear-gradient(135deg, var(--deep) 0%, var(--maroon) 100%);
+            padding: 0 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+            border-bottom: 2px solid rgba(232, 160, 32, 0.25);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .nav-brand-icon {
+            width: 160px;
+            height: 160px;
+            object-fit: contain;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1100;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            position: relative;
+            width: 160px; /* Match icon width for spacing */
+            height: 100%;
+        }
+
+        .nav-brand-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 0.5px;
+            margin-left: 170px; /* Push text past the absolute logo */
+            white-space: nowrap;
+        }
+
+
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            transition: color 0.2s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transition: transform 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after {
+            transform: scaleX(1);
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: calc(100vh - 36px - 100px);
+            background: linear-gradient(145deg, var(--deep) 0%, var(--maroon) 55%, #9B2335 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 5% 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* mandala bg */
+        .hero-mandala {
+            position: absolute;
+            opacity: 0.06;
+            animation: rotateSlow 60s linear infinite;
+        }
+
+        .hero-mandala.l {
+            left: -200px;
+            top: -200px;
+            width: 600px;
+            height: 600px;
+        }
+
+        .hero-mandala.r {
+            right: -150px;
+            bottom: -150px;
+            width: 500px;
+            height: 500px;
+            animation-direction: reverse;
+        }
+
+        @keyframes rotateSlow {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* floating shapes */
+        .hero-orbs span {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--gold2), transparent);
+            opacity: 0.12;
+            animation: floatOrb 8s infinite ease-in-out;
+        }
+
+        .hero-orbs span:nth-child(1) {
+            width: 120px;
+            height: 120px;
+            left: 6%;
+            top: 15%;
+            animation-delay: 0s;
+        }
+
+        .hero-orbs span:nth-child(2) {
+            width: 80px;
+            height: 80px;
+            left: 20%;
+            top: 70%;
+            animation-delay: 2s;
+        }
+
+        .hero-orbs span:nth-child(3) {
+            width: 160px;
+            height: 160px;
+            right: 5%;
+            top: 10%;
+            animation-delay: 1s;
+        }
+
+        .hero-orbs span:nth-child(4) {
+            width: 60px;
+            height: 60px;
+            right: 25%;
+            top: 75%;
+            animation-delay: 3s;
+        }
+
+        @keyframes floatOrb {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-24px);
+            }
+        }
+
+        .hero-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(232, 160, 32, 0.18);
+            border: 1px solid rgba(232, 160, 32, 0.5);
+            color: var(--gold2);
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            padding: 7px 22px;
+            border-radius: 50px;
+            margin-bottom: 28px;
+            animation: fadeSlide 0.8s ease both;
+        }
+
+        .hero-chip svg {
+            width: 14px;
+            height: 14px;
+            fill: var(--gold2);
+        }
+
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-16px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 7vw, 5.5rem);
+            font-weight: 900;
+            color: var(--white);
+            line-height: 1.05;
+            margin-bottom: 16px;
+            animation: fadeSlide 0.9s 0.1s ease both;
+        }
+
+        .hero h1 em {
+            color: var(--gold);
+            font-style: normal;
+        }
+
+        .hero-sub {
+            font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+            color: rgba(255, 255, 255, 0.75);
+            margin-bottom: 8px;
+            font-weight: 400;
+            animation: fadeSlide 1s 0.2s ease both;
+        }
+
+        .hero-tamil-line {
+            font-family: 'Noto Sans Tamil', sans-serif;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.55);
+            margin-bottom: 40px;
+            animation: fadeSlide 1.05s 0.25s ease both;
+        }
+
+        .hero-pills {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 42px;
+            animation: fadeSlide 1.1s 0.3s ease both;
+        }
+
+        .hero-pill {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            padding: 8px 18px;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.85rem;
+            font-weight: 500;
+            backdrop-filter: blur(8px);
+        }
+
+        .hero-pill svg {
+            width: 18px;
+            height: 18px;
+            fill: var(--gold2);
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeSlide 1.15s 0.35s ease both;
+        }
+
+        .btn-wa {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #1DB954, #25D366);
+            color: white;
+            font-size: 1.05rem;
+            font-weight: 700;
+            padding: 15px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 8px 28px rgba(37, 211, 102, 0.45);
+            transition: transform 0.25s, box-shadow 0.25s;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-wa:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 36px rgba(37, 211, 102, 0.6);
+        }
+
+        .btn-wa svg {
+            width: 22px;
+            height: 22px;
+            fill: white;
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            font-size: 1.05rem;
+            font-weight: 700;
+            padding: 15px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.25s;
+        }
+
+        .btn-outline:hover {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        .btn-outline svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        .hero-scroll {
+            margin-top: 52px;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            animation: pulse 2.5s infinite;
+        }
+
+        .hero-scroll svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 0.4;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* ── SECTIONS COMMON ── */
+        section {
+            padding: 86px 5%;
+        }
+
+        .sec-eyebrow {
+            text-align: center;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            color: var(--orange);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .sec-eyebrow::before,
+        .sec-eyebrow::after {
+            content: '';
+            width: 30px;
+            height: 1.5px;
+            background: var(--orange);
+        }
+
+        .sec-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.9rem, 4vw, 2.9rem);
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .sec-desc {
+            text-align: center;
+            font-size: 1rem;
+            color: #777;
+            max-width: 560px;
+            margin: 0 auto 48px;
+            line-height: 1.8;
+        }
+
+        .gold-bar {
+            width: 56px;
+            height: 4px;
+            margin: 0 auto 48px;
+            border-radius: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--orange));
+        }
+
+        /* ── STATS ROW ── */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 0;
+            background: linear-gradient(135deg, var(--deep), var(--maroon));
+            border-radius: 24px;
+            overflow: hidden;
+            margin-bottom: 0;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-item {
+            padding: 36px 24px;
+            text-align: center;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-item:last-child {
+            border-right: none;
+        }
+
+        .stat-icon {
+            width: 44px;
+            height: 44px;
+            margin: 0 auto 12px;
+            fill: var(--gold2);
+        }
+
+        .stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--gold2);
+        }
+
+        .stat-lbl {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.65);
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        /* ── ABOUT ── */
+        .about {
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 72px;
+            flex-wrap: wrap;
+        }
+
+        .about-visual {
+            flex: 1;
+            min-width: 280px;
+            text-align: center;
+            position: relative;
+        }
+
+        .about-visual-inner {
+            width: 300px;
+            height: 300px;
+            margin: 0 auto;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--cream), #FFE4C4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 60px rgba(200, 75, 17, 0.2);
+            position: relative;
+            animation: breathe 4s ease-in-out infinite;
+        }
+
+        @keyframes breathe {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.04);
+            }
+        }
+
+        .about-visual-inner::before {
+            content: '';
+            position: absolute;
+            inset: -12px;
+            border-radius: 50%;
+            border: 2px dashed rgba(232, 160, 32, 0.35);
+            animation: spin 20s linear infinite;
+        }
+
+        .about-visual-inner img {
+            width: 95%;
+            height: 95%;
+            object-fit: contain;
+        }
+
+        .about-text {
+            flex: 1.5;
+            min-width: 280px;
+        }
+
+        .about-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: var(--maroon);
+            margin-bottom: 18px;
+            line-height: 1.2;
+        }
+
+        .about-text p {
+            font-size: 1rem;
+            line-height: 1.9;
+            color: #555;
+            margin-bottom: 14px;
+        }
+
+        .about-text strong {
+            color: var(--maroon);
+        }
+
+        .stats-row {
+            margin-top: 36px;
+        }
+
+        /* ── SERVICES ── */
+        .services {
+            background: var(--cream);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 28px;
+        }
+
+        .svc-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 36px 28px;
+            text-align: center;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .svc-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--orange));
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .svc-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .svc-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 56px rgba(123, 13, 30, 0.13);
+        }
+
+        .svc-icon-wrap {
+            width: 72px;
+            height: 72px;
+            border-radius: 20px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--cream), #FFE4C4);
+            box-shadow: 0 4px 16px rgba(200, 75, 17, 0.15);
+        }
+
+        .svc-icon-wrap svg {
+            width: 36px;
+            height: 36px;
+            fill: var(--maroon);
+        }
+
+        .svc-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--maroon);
+            margin-bottom: 10px;
+        }
+
+        .svc-card p {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.75;
+        }
+
+        .svc-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold), var(--orange));
+            color: white;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 50px;
+            margin-top: 16px;
+            letter-spacing: 0.5px;
+        }
+
+        /* ── WHY US ── */
+        .why {
+            background: linear-gradient(145deg, var(--deep) 0%, var(--maroon) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .why-bg {
+            position: absolute;
+            inset: 0;
+            opacity: 0.04;
+        }
+
+        .why .sec-title {
+            color: var(--white);
+        }
+
+        .why .sec-desc {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .why .sec-eyebrow {
+            color: var(--gold2);
+        }
+
+        .why .sec-eyebrow::before,
+        .why .sec-eyebrow::after {
+            background: var(--gold2);
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 22px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .why-card {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(232, 160, 32, 0.2);
+            border-radius: 18px;
+            padding: 30px 24px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .why-card:hover {
+            background: rgba(255, 255, 255, 0.13);
+            transform: translateY(-4px);
+        }
+
+        .why-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(232, 160, 32, 0.25), rgba(200, 75, 17, 0.25));
+        }
+
+        .why-icon svg {
+            width: 28px;
+            height: 28px;
+            fill: var(--gold2);
+        }
+
+        .why-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gold2);
+            margin-bottom: 8px;
+        }
+
+        .why-card p {
+            font-size: 0.88rem;
+            color: rgba(255, 255, 255, 0.68);
+            line-height: 1.75;
+        }
+
+        /* ── HOW IT WORKS ── */
+        .how {
+            background: var(--white);
+        }
+
+        .steps-row {
+            display: flex;
+            gap: 0;
+            flex-wrap: wrap;
+            justify-content: center;
+            position: relative;
+        }
+
+        .steps-row::after {
+            content: '';
+            position: absolute;
+            top: 46px;
+            left: 20%;
+            right: 20%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold), var(--orange));
+            z-index: 0;
+        }
+
+        .step-item {
+            flex: 1;
+            min-width: 180px;
+            max-width: 220px;
+            text-align: center;
+            padding: 0 20px;
+            z-index: 1;
+        }
+
+        .step-num {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--gold), var(--orange));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: white;
+            box-shadow: 0 6px 20px rgba(200, 75, 17, 0.35);
+        }
+
+        .step-icon {
+            width: 32px;
+            height: 32px;
+            margin: 0 auto 12px;
+            fill: var(--maroon);
+        }
+
+        .step-item h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--maroon);
+            margin-bottom: 8px;
+        }
+
+        .step-item p {
+            font-size: 0.85rem;
+            color: #777;
+            line-height: 1.7;
+        }
+
+        /* ── EVENTS ── */
+        .events {
+            background: var(--cream);
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 22px;
+        }
+
+        .ev-card {
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.09);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .ev-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .ev-thumb {
+            height: 155px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .ev-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .ev-card:hover .ev-thumb img {
+            transform: scale(1.05);
+        }
+
+        .ev-thumb.wedding {
+            background: linear-gradient(135deg, #FFDDE1, #FFB7C5);
+        }
+
+        .ev-thumb.birthday {
+            background: linear-gradient(135deg, #C9F0FF, #A8D8EA);
+        }
+
+        .ev-thumb.corporate {
+            background: linear-gradient(135deg, #D4F1D4, #A8D5A2);
+        }
+
+        .ev-thumb.naming {
+            background: linear-gradient(135deg, #FFF0C8, #FFD97D);
+        }
+
+        .ev-thumb.school {
+            background: linear-gradient(135deg, #D0EEFF, #90C8F0);
+        }
+
+        .ev-thumb.reception {
+            background: linear-gradient(135deg, #EAD4F0, #C9A0DC);
+        }
+
+        .ev-info {
+            background: white;
+            padding: 18px 20px;
+        }
+
+        .ev-info h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+
+        .ev-info p {
+            font-size: 0.83rem;
+            color: #888;
+        }
+
+        /* ── TESTIMONIALS ── */
+        .testimonials {
+            background: var(--white);
+        }
+
+        .testi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 24px;
+        }
+
+        .testi-card {
+            background: var(--cream);
+            border-radius: 18px;
+            padding: 30px;
+            border-left: 4px solid var(--gold);
+            position: relative;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .testi-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 36px rgba(123, 13, 30, 0.1);
+        }
+
+        .testi-quote {
+            position: absolute;
+            top: 18px;
+            right: 22px;
+            width: 36px;
+            height: 36px;
+            fill: var(--gold);
+            opacity: 0.22;
+        }
+
+        .testi-card p {
+            font-size: 0.95rem;
+            line-height: 1.85;
+            color: #555;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .testi-author {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .testi-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), var(--orange));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .testi-avatar svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        .testi-name {
+            font-weight: 700;
+            color: var(--maroon);
+            font-size: 0.95rem;
+        }
+
+        .testi-event {
+            font-size: 0.78rem;
+            color: #aaa;
+            margin-top: 2px;
+        }
+
+        .stars {
+            color: var(--gold);
+            font-size: 1rem;
+            margin-bottom: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* ── CTA ── */
+        .cta {
+            background: linear-gradient(145deg, var(--deep), var(--maroon));
+            text-align: center;
+            padding: 96px 5%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-deco {
+            position: absolute;
+            opacity: 0.05;
+        }
+
+        .cta-deco.tl {
+            top: -100px;
+            left: -100px;
+            width: 400px;
+            height: 400px;
+            animation: rotateSlow 40s linear infinite;
+        }
+
+        .cta-deco.br {
+            bottom: -100px;
+            right: -100px;
+            width: 350px;
+            height: 350px;
+            animation: rotateSlow 50s linear infinite reverse;
+        }
+
+        .cta h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.1rem, 5vw, 3.4rem);
+            font-weight: 900;
+            color: var(--gold2);
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-p {
+            font-size: 1.05rem;
+            color: rgba(255, 255, 255, 0.75);
+            margin-bottom: 40px;
+            max-width: 520px;
+            margin-left: auto;
+            margin-right: auto;
+            z-index: 1;
+            position: relative;
+        }
+
+        .cta-phone-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            border: 2px solid var(--gold2);
+            border-radius: 50px;
+            padding: 14px 32px;
+            color: var(--gold2);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-decoration: none;
+            background: rgba(232, 160, 32, 0.1);
+            transition: background 0.25s;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-phone-btn:hover {
+            background: rgba(232, 160, 32, 0.22);
+        }
+
+        .cta-phone-btn svg {
+            width: 26px;
+            height: 26px;
+            fill: var(--gold2);
+        }
+
+        .cta-btns {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-hint {
+            margin-top: 28px;
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.38);
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .cta-hint svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--dark);
+            color: rgba(255, 255, 255, 0.55);
+            text-align: center;
+            padding: 40px 5%;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .footer-logo img {
+            width: 56px;
+            height: 56px;
+            object-fit: contain;
+        }
+
+        .footer-logo span {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--gold);
+        }
+
+        footer p {
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+
+        footer a {
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        .footer-divider {
+            width: 50px;
+            height: 2px;
+            background: var(--gold);
+            margin: 16px auto;
+            border-radius: 2px;
+        }
+
+        .footer-copy {
+            font-size: 0.75rem;
+            opacity: 0.4;
+            margin-top: 12px;
+        }
+
+        .footer-socials {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-socials a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px 18px;
+            border-radius: 50px;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-socials a:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+            border-color: var(--gold);
+        }
+
+        .footer-socials svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--gold);
+        }
+
+        /* ── FLOATING WA ── */
+        .float-wa {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #1DB954, #25D366);
+            color: white;
+            border-radius: 50px;
+            padding: 14px 22px;
+            text-decoration: none;
+            box-shadow: 0 8px 28px rgba(37, 211, 102, 0.5);
+            font-weight: 700;
+            font-size: 0.95rem;
+            animation: waggle 4s infinite;
+        }
+
+        .float-wa svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        @keyframes waggle {
+
+            0%,
+            88%,
+            100% {
+                transform: rotate(0);
+            }
+
+            92% {
+                transform: rotate(-8deg);
+            }
+
+            96% {
+                transform: rotate(8deg);
+            }
+
+            99% {
+                transform: rotate(-4deg);
+            }
+        }
+
+        /* ── RESPONSIVE ── */
+        @media(max-width:768px) {
+            nav {
+                top: 36px;
+                padding: 0 20px;
+                height: 70px;
+            }
+
+            .nav-brand {
+                width: 80px;
+            }
+
+            .nav-brand-icon {
+                width: 100px;
+                height: 100px;
+            }
+
+            .nav-brand-text {
+                margin-left: 95px;
+            }
+
+            .nav-brand span {
+                font-size: 1.1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding-top: 120px;
+            }
+
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+
+            .about {
+                flex-direction: column;
+                gap: 40px;
+                text-align: center;
+            }
+
+            .about-visual-inner {
+                width: 240px;
+                height: 240px;
+            }
+
+
+            .about-visual-inner img {
+                width: 95%;
+                height: 95%;
+            }
+            .steps-row {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .steps-row::after {
+                display: none;
+            }
+
+            .step-item {
+                width: 100%;
+                max-width: none;
+                margin: 0 auto;
+            }
+
+            .cta h2 {
+                font-size: 1.8rem;
+            }
+
+            .cta-phone-btn {
+                font-size: 1.2rem;
+                padding: 12px 24px;
+            }
+
+            .founders-grid {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .founder-card {
+                width: 100%;
+                max-width: 320px;
+            }
+
+            .float-wa .wa-label {
+                display: none;
+            }
+
+            .float-wa {
+                padding: 14px;
+                border-radius: 50%;
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .footer-socials {
+                gap: 10px;
+            }
+
+            .footer-socials a {
+                padding: 8px 14px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- LANG BAR -->
+    <div class="lang-bar">
+        <button class="lang-btn" onclick="toggleLang()" id="langBtn">
+            <svg viewBox="0 0 24 24">
+                <path
+                    d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0014.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 8.92 10.44 10.75 9 12.29c-.41-.46-.8-.94-1.17-1.45A15.7 15.7 0 018.5 8H6.5c.33 1.07.82 2.09 1.44 3.04L3.4 15.5l1.42 1.41L9 12.34l2.66 2.73.21-.21.21.21zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z" />
+            </svg>
+            <span id="langText">தமிழ்</span>
+        </button>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="nav-brand">
+            <img src="images/teddy1.png" class="nav-brand-icon" alt="Mahesh Teddy Events Logo">
+            <span class="nav-brand-text" data-en="Mahesh Teddy Events" data-ta="மகேஷ் டெடி இவென்ட்ஸ்">Mahesh Teddy
+                Events</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#about" data-en="About" data-ta="பற்றி">About</a></li>
+            <li><a href="#services" data-en="Services" data-ta="சேவைகள்">Services</a></li>
+            <li><a href="#events" data-en="Events" data-ta="நிகழ்வுகள்">Events</a></li>
+            <li><a href="#contact" data-en="Contact" data-ta="தொடர்பு">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <svg class="hero-mandala l" viewBox="0 0 500 500" fill="none">
+            <circle cx="250" cy="250" r="240" stroke="#E8A020" stroke-width="1" />
+            <circle cx="250" cy="250" r="180" stroke="#E8A020" stroke-width="1" stroke-dasharray="8 8" />
+            <circle cx="250" cy="250" r="120" stroke="#E8A020" stroke-width="1" />
+            <circle cx="250" cy="250" r="60" stroke="#E8A020" stroke-width="1" stroke-dasharray="4 4" />
+            <path d="M250 10 L260 240 L250 250 L240 240 Z" fill="#E8A020" opacity="0.6" />
+            <path d="M490 250 L260 260 L250 250 L260 240 Z" fill="#E8A020" opacity="0.6" />
+            <path d="M250 490 L240 260 L250 250 L260 260 Z" fill="#E8A020" opacity="0.6" />
+            <path d="M10 250 L240 240 L250 250 L240 260 Z" fill="#E8A020" opacity="0.6" />
+        </svg>
+        <svg class="hero-mandala r" viewBox="0 0 500 500" fill="none">
+            <circle cx="250" cy="250" r="240" stroke="#E8A020" stroke-width="1" />
+            <circle cx="250" cy="250" r="160" stroke="#E8A020" stroke-width="1" stroke-dasharray="12 6" />
+            <circle cx="250" cy="250" r="80" stroke="#E8A020" stroke-width="1" />
+            <path d="M250 10 L260 240 L250 250 L240 240 Z" fill="#E8A020" opacity="0.5" />
+            <path d="M490 250 L260 260 L250 250 L260 240 Z" fill="#E8A020" opacity="0.5" />
+            <path d="M250 490 L240 260 L250 250 L260 260 Z" fill="#E8A020" opacity="0.5" />
+            <path d="M10 250 L240 240 L250 250 L240 260 Z" fill="#E8A020" opacity="0.5" />
+        </svg>
+        <div class="hero-orbs"><span></span><span></span><span></span><span></span></div>
+
+        <div class="hero-chip">
+            <svg viewBox="0 0 24 24">
+                <path
+                    d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg>
+            <span data-en="Tamil Nadu's #1 Event Company" data-ta="தமிழ்நாடு #1 நிகழ்வு நிறுவனம்">Tamil Nadu's #1 Event
+                Company</span>
+        </div>
+        <h1>
+            <em data-en="Mahesh Teddy" data-ta="மகேஷ் டெடி">Mahesh Teddy</em><br>
+            <span data-en="Events" data-ta="இவென்ட்ஸ்">Events</span>
+        </h1>
+        <p class="hero-sub" data-en="Mascot Services · Catering · Full Event Planning"
+            data-ta="மாஸ்கட் சேவை · கேட்டரிங் · முழு நிகழ்வு திட்டமிடல்">Mascot Services · Catering · Full Event
+            Planning</p>
+        <p class="hero-tamil-line" data-en="We make your dream event a beautiful reality!"
+            data-ta="உங்கள் கனவு நிகழ்வை நாங்கள் நிஜமாக்குவோம்!">உங்கள் கனவு நிகழ்வை நாங்கள் நிஜமாக்குவோம்!</p>
+        <div class="hero-pills">
+            <div class="hero-pill">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z" />
+                </svg>
+                <span data-en="500+ Events Done" data-ta="500+ நிகழ்வுகள்">50+ Events Done</span>
+            </div>
+            <div class="hero-pill">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                </svg>
+                <span data-en="5-Star Rated" data-ta="5-ஸ்டார் மதிப்பீடு">5-Star Rated</span>
+            </div>
+            <div class="hero-pill">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+                </svg>
+                <span data-en="All Tamil Nadu" data-ta="தமிழ்நாடு முழுவதும்">All Tamil Nadu</span>
+            </div>
+        </div>
+        <div class="hero-btns">
+            <a class="btn-wa"
+                href="https://wa.me/919597826939?text=Hello%20Mahesh%20Teddy%20Events%2C%20I%20want%20to%20know%20the%20pricing%20for%20your%20services!"
+                target="_blank">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+                    <path
+                        d="M12 0C5.373 0 0 5.373 0 12c0 2.135.566 4.14 1.547 5.881L.057 23.457l5.73-1.502A11.964 11.964 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.954 0-3.773-.586-5.293-1.588l-.376-.232-3.404.893.908-3.32-.245-.39A9.961 9.961 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" />
+                </svg>
+                <span data-en="WhatsApp for Price" data-ta="விலை கேட்க WhatsApp">WhatsApp for Price</span>
+            </a>
+            <a class="btn-outline" href="#services">
+                <span data-en="Our Services" data-ta="எங்கள் சேவைகள்">Our Services</span>
+                <svg viewBox="0 0 24 24">
+                    <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z" />
+                </svg>
+            </a>
+        </div>
+        <div class="hero-scroll">
+            <svg viewBox="0 0 24 24">
+                <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z" />
+            </svg>
+            <span data-en="Scroll down to explore" data-ta="கீழே உருட்டுங்கள்">Scroll down to explore</span>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+        <div class="about-visual">
+            <div class="about-visual-inner">
+                <img src="images/teddy.webp" alt="Mahesh Teddy Events Logo">
+            </div>
+        </div>
+        <div class="about-text">
+            <div class="sec-eyebrow"><span data-en="Who We Are" data-ta="நாங்கள் யார்">Who We Are</span></div>
+            <h2 data-en="Your Trusted Event Partner in Tamil Nadu"
+                data-ta="தமிழ்நாட்டில் உங்கள் நம்பகமான நிகழ்வு பங்காளர்">Your Trusted Event Partner in Tamil Nadu</h2>
+            <p data-en="We are Mahesh Teddy Events — a passionate event company that brings joy, colour, and delicious food to every celebration."
+                data-ta="நாங்கள் மகேஷ் டெடி இவென்ட்ஸ் — ஒவ்வொரு விழாவிலும் மகிழ்ச்சியும், வண்ணமும், சுவையான உணவும் கொண்டு வரும் ஒரு நிறுவனம்.">
+                We are Mahesh Teddy Events — a passionate event company that brings joy, colour, and delicious food to
+                every celebration.</p>
+            <p data-en="From cute mascot characters that children adore to fresh, tasty catering for hundreds of guests — we handle everything with care and a smile."
+                data-ta="குழந்தைகள் விரும்பும் அழகான மாஸ்கட் கதாபாத்திரங்கள் முதல் நூற்றுக்கணக்கான விருந்தினர்களுக்கான சுவையான கேட்டரிங் வரை — நாங்கள் அனைத்தையும் அன்போடு கவனிக்கிறோம்.">
+                From cute mascot characters that children adore to fresh, tasty catering for hundreds of guests — we
+                handle everything with care and a smile.</p>
+            <p data-en="📍 Serving all cities across Tamil Nadu with love and dedication."
+                data-ta="📍 தமிழ்நாடு முழுவதும் அன்போடு சேவை செய்கிறோம்.">📍 Serving all cities across Tamil Nadu with
+                love and dedication.</p>
+            <div class="stats-row">
+                <div class="stat-item">
+                    <svg class="stat-icon" viewBox="0 0 24 24">
+                        <path
+                            d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z" />
+                    </svg>
+                    <div class="stat-num">50+</div>
+                    <div class="stat-lbl" data-en="Happy Events" data-ta="மகிழ்ச்சியான நிகழ்வுகள்">Happy Events</div>
+                </div>
+                <div class="stat-item">
+                    <svg class="stat-icon" viewBox="0 0 24 24">
+                        <path
+                            d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                    </svg>
+                    <div class="stat-num">5⭐</div>
+                    <div class="stat-lbl" data-en="Customer Rating" data-ta="வாடிக்கையாளர் மதிப்பீடு">Customer Rating
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <svg class="stat-icon" viewBox="0 0 24 24">
+                        <path
+                            d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z" />
+                    </svg>
+                    <div class="stat-num">10+</div>
+                    <div class="stat-lbl" data-en="Years Experience" data-ta="ஆண்டு அனுபவம்">Years Experience</div>
+                </div>
+                <div class="stat-item">
+                    <svg class="stat-icon" viewBox="0 0 24 24">
+                        <path
+                            d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
+                    </svg>
+                    <div class="stat-num">5000+</div>
+                    <div class="stat-lbl" data-en="Happy Guests Served" data-ta="மகிழ்ந்த விருந்தினர்கள்">Happy Guests
+                        Served</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services" id="services">
+        <div class="sec-eyebrow"><span data-en="What We Offer" data-ta="நாங்கள் வழங்குவது">What We Offer</span></div>
+        <h2 class="sec-title" data-en="Our Services" data-ta="எங்கள் சேவைகள்">Our Services</h2>
+        <p class="sec-desc" data-en="Everything you need to make your event absolutely special and memorable!"
+            data-ta="உங்கள் நிகழ்வை மறக்கமுடியாததாக்க தேவையான அனைத்தும்!">Everything you need to make your event
+            absolutely special and memorable!</p>
+        <div class="gold-bar"></div>
+        <div class="services-grid">
+            <div class="svc-card">
+                <div class="svc-icon-wrap">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M11.5 2C6.81 2 3 5.81 3 10.5S6.81 19 11.5 19h.5v3c4.86-2.34 8-7 8-11.5C20 5.81 16.19 2 11.5 2zm1 14.5h-2v-2h2v2zm0-4h-2c0-3.25 3-3 3-5 0-1.1-.9-2-2-2s-2 .9-2 2h-2c0-2.21 1.79-4 4-4s4 1.79 4 4c0 2.5-3 2.75-3 5z" />
+                    </svg>
+                </div>
+                <h3 data-en="Mascot Service" data-ta="மாஸ்கட் சேவை">Mascot Service</h3>
+                <p data-en="Fun and adorable mascot characters for your event! Kids absolutely love them. Perfect for birthdays, school functions, and promotions."
+                    data-ta="உங்கள் நிகழ்வுக்கு மகிழ்ச்சியான மாஸ்கட் கதாபாத்திரங்கள்! குழந்தைகள் மிகவும் விரும்புவார்கள். பிறந்தநாள், பள்ளி நிகழ்வுகளுக்கு சரியானது.">
+                    Fun and adorable mascot characters for your event! Kids absolutely love them. Perfect for birthdays,
+                    school functions, and promotions.</p>
+                <span class="svc-tag" data-en="⭐ Most Popular" data-ta="⭐ மிகவும் பிரபலமானது">⭐ Most Popular</span>
+            </div>
+            <div class="svc-card">
+                <div class="svc-icon-wrap">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M18.06 22.99h1.66c.84 0 1.53-.64 1.63-1.46L23 5.05h-5V1h-1.97v4.05h-4.97l.3 2.34c1.71.47 3.31 1.32 4.27 2.26 1.44 1.42 2.43 2.89 2.43 5.29v8.05zM1 21.99V21h15.03v.99c0 .55-.45 1-1.01 1H2.01c-.56 0-1.01-.45-1.01-1zm15.03-7c0-8-15.03-8-15.03 0h15.03zM1.02 17h15v2H1z" />
+                    </svg>
+                </div>
+                <h3 data-en="Catering Service" data-ta="கேட்டரிங் சேவை">Catering Service</h3>
+                <p data-en="Delicious South Indian & North Indian food for all guests. Freshly prepared with clean ingredients — your guests will love every bite!"
+                    data-ta="அனைத்து விருந்தினர்களுக்கும் சுவையான தென்னிந்திய மற்றும் வட இந்திய உணவு. சுத்தமான பொருட்களுடன் புதிதாக தயாரிக்கப்படுகிறது!">
+                    Delicious South Indian & North Indian food for all guests. Freshly prepared with clean ingredients —
+                    your guests will love every bite!</p>
+                <span class="svc-tag" data-en="🔥 Fan Favourite" data-ta="🔥 விருந்தினர் விருப்பம்">🔥 Fan
+                    Favourite</span>
+            </div>
+            <div class="svc-card">
+                <div class="svc-icon-wrap">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zM7 9c0-2.76 2.24-5 5-5s5 2.24 5 5c0 2.88-2.88 7.19-5 9.88C9.92 16.21 7 11.85 7 9z" />
+                        <circle cx="12" cy="9" r="2.5" />
+                    </svg>
+                </div>
+                <h3 data-en="Wedding Events" data-ta="திருமண நிகழ்வுகள்">Wedding Events</h3>
+                <p data-en="Full wedding planning — beautiful decoration, catering, mascots, lighting and more. Your most special day will be absolutely perfect!"
+                    data-ta="முழு திருமண திட்டமிடல் — அழகான அலங்காரம், கேட்டரிங், மாஸ்கட், விளக்குகள் மற்றும் இன்னும். உங்கள் சிறப்பான நாள் முழுமையாக இருக்கும்!">
+                    Full wedding planning — beautiful decoration, catering, mascots, lighting and more. Your most
+                    special day will be absolutely perfect!</p>
+                <span class="svc-tag" data-en="💍 Premium" data-ta="💍 பிரீமியம்">💍 Premium</span>
+            </div>
+            <div class="svc-card">
+                <div class="svc-icon-wrap">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M20 6h-2.18c.07-.44.18-.88.18-1.34 0-2.58-2.09-4.66-4.67-4.66-1.4 0-2.67.61-3.57 1.58-.9-.97-2.17-1.58-3.57-1.58C3.09 0 1 2.08 1 4.66c0 .46.11.9.18 1.34H1c-1.1 0-2 .9-2 2v1c0 1.1.9 2 2 2h1v9c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-9h1c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zM9.76 4c.53-.61 1.28-1 2.12-1C13.3 3 14.67 4.37 14.67 5.66c0 .34-.09.67-.18 1H9.35c-.09-.34-.18-.67-.18-1.01C9.17 5.1 9.39 4.52 9.76 4zM5.33 4.66C5.33 3.37 6.7 2 8.12 2c.84 0 1.59.39 2.12 1 .37.52.59 1.09.59 1.65 0 .35-.1.68-.18 1.01H5.51c-.09-.34-.18-.67-.18-1z" />
+                    </svg>
+                </div>
+                <h3 data-en="Birthday Parties" data-ta="பிறந்தநாள் விழாக்கள்">Birthday Parties</h3>
+                <p data-en="Colourful birthday decorations, cake, delicious food, and adorable mascots. Make your child's birthday an unforgettable memory!"
+                    data-ta="வண்ணமயமான பிறந்தநாள் அலங்காரம், கேக், சுவையான உணவு மற்றும் அழகான மாஸ்கட். உங்கள் குழந்தையின் பிறந்தநாளை மறக்கமுடியாததாக்குங்கள்!">
+                    Colourful birthday decorations, cake, delicious food, and adorable mascots. Make your child's
+                    birthday an unforgettable memory!</p>
+                <span class="svc-tag" data-en="🎈 Kids Love It" data-ta="🎈 குழந்தைகள் விரும்புவார்கள்">🎈 Kids Love
+                    It</span>
+            </div>
+            <div class="svc-card">
+                <div class="svc-icon-wrap">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z" />
+                    </svg>
+                </div>
+                <h3 data-en="Corporate Events" data-ta="நிறுவன நிகழ்வுகள்">Corporate Events</h3>
+                <p data-en="Professional event management for company meetings, product launches, and corporate celebrations. Clean, neat, and highly impressive!"
+                    data-ta="நிறுவன கூட்டங்கள், தயாரிப்பு வெளியீடுகள் மற்றும் நிறுவன விழாக்களுக்கு தொழில்முறை நிகழ்வு மேலாண்மை.">
+                    Professional event management for company meetings, product launches, and corporate celebrations.
+                    Clean, neat, and highly impressive!</p>
+                <span class="svc-tag" data-en="👔 Professional" data-ta="👔 தொழில்முறை">👔 Professional</span>
+            </div>
+            <div class="svc-card">
+                <div class="svc-icon-wrap">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M19.48 12.35c-1.57-4.08-7.16-4.3-5.81-10.23.1-.44-.37-.81-.75-.59C9.29 3.71 6.68 8 8.87 13.62c.18.46-.36.89-.75.59-1.81-1.37-2-3.34-1.84-4.75.06-.52-.62-.77-.91-.34C4.69 10.16 4 11.84 4 14c0 4.22 3.8 7.99 8 8 4.2.01 8-3.77 8-8 0-1.54-.4-2.99-1.07-4.27-.3-.55-1.08-.32-1.05.29.15 1.27-.02 2.51-.4 3.33z" />
+                    </svg>
+                </div>
+                <h3 data-en="Full Event Decoration" data-ta="முழு நிகழ்வு அலங்காரம்">Full Event Decoration</h3>
+                <p data-en="Flowers, balloons, string lights, thematic setups and grand stages — we transform any venue into a breathtaking space!"
+                    data-ta="பூக்கள், பலூன்கள், விளக்குகள், தீம் அமைப்புகள் மற்றும் பிரம்மாண்ட மேடைகள் — எந்த இடத்தையும் அற்புதமாக மாற்றுவோம்!">
+                    Flowers, balloons, string lights, thematic setups and grand stages — we transform any venue into a
+                    breathtaking space!</p>
+                <span class="svc-tag" data-en="✨ Eye-Catching" data-ta="✨ கண்கவர் அலங்காரம்">✨ Eye-Catching</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY US -->
+    <section class="why">
+        <svg class="why-bg" viewBox="0 0 800 800">
+            <circle cx="400" cy="400" r="380" stroke="#E8A020" stroke-width="1" fill="none" />
+            <circle cx="400" cy="400" r="280" stroke="#E8A020" stroke-width="1" fill="none" />
+            <circle cx="400" cy="400" r="180" stroke="#E8A020" stroke-width="1" fill="none" />
+        </svg>
+        <div class="sec-eyebrow"><span data-en="Why Choose Us" data-ta="ஏன் எங்களை தேர்வு செய்ய வேண்டும்">Why Choose
+                Us</span></div>
+        <h2 class="sec-title" data-en="Why Families Trust Us" data-ta="குடும்பங்கள் ஏன் நம்புகின்றனர்">Why Families
+            Trust Us</h2>
+        <p class="sec-desc"
+            data-en="Here is why 500+ families across Tamil Nadu keep choosing Mahesh Teddy Events again and again."
+            data-ta="தமிழ்நாடு முழுவதும் 500+ குடும்பங்கள் மீண்டும் மீண்டும் மகேஷ் டெடி இவென்ட்ஸை ஏன் தேர்வு செய்கின்றனர்.">
+            Here is why 500+ families across Tamil Nadu keep choosing Mahesh Teddy Events again and again.</p>
+        <div class="gold-bar"></div>
+        <div class="why-grid">
+            <div class="why-card">
+                <div class="why-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z" />
+                    </svg>
+                </div>
+                <h4 data-en="Fair & Honest Price" data-ta="நியாயமான விலை">Fair & Honest Price</h4>
+                <p data-en="Best quality service at an affordable price. No hidden fees, no surprises — just honest value for your money."
+                    data-ta="மலிவான விலையில் சிறந்த தரமான சேவை. மறைக்கப்பட்ட கட்டணங்கள் இல்லை — நேர்மையான மதிப்பு.">Best
+                    quality service at an affordable price. No hidden fees, no surprises — just honest value for your
+                    money.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z" />
+                    </svg>
+                </div>
+                <h4 data-en="Always On Time" data-ta="எப்போதும் நேரமாக">Always On Time</h4>
+                <p data-en="We arrive before your event starts — every single time. Your schedule is respected and your stress is zero."
+                    data-ta="நிகழ்வு தொடங்குவதற்கு முன்பே வருவோம் — ஒவ்வொரு முறையும். உங்கள் கவலை பூஜ்ஜியம்.">We arrive
+                    before your event starts — every single time. Your schedule is respected and your stress is zero.
+                </p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
+                    </svg>
+                </div>
+                <h4 data-en="Friendly Team" data-ta="அன்பான குழு">Friendly Team</h4>
+                <p data-en="Our team is warm, polite, and hardworking. We treat your event as if it were our own family celebration!"
+                    data-ta="எங்கள் குழு அன்பானது மற்றும் உழைப்பாளிகள். உங்கள் நிகழ்வை எங்கள் குடும்ப விழாவாக நடத்துவோம்!">
+                    Our team is warm, polite, and hardworking. We treat your event as if it were our own family
+                    celebration!</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M18.06 22.99h1.66c.84 0 1.53-.64 1.63-1.46L23 5.05h-5V1h-1.97v4.05h-4.97l.3 2.34c1.71.47 3.31 1.32 4.27 2.26 1.44 1.42 2.43 2.89 2.43 5.29v8.05zM1 21.99V21h15.03v.99c0 .55-.45 1-1.01 1H2.01c-.56 0-1.01-.45-1.01-1zm15.03-7c0-8-15.03-8-15.03 0h15.03zM1.02 17h15v2H1z" />
+                    </svg>
+                </div>
+                <h4 data-en="Fresh & Tasty Food" data-ta="புதிய மற்றும் சுவையான உணவு">Fresh & Tasty Food</h4>
+                <p data-en="Every dish is freshly cooked on the day. Clean kitchen, quality ingredients — your guests will ask for more!"
+                    data-ta="ஒவ்வொரு உணவும் அன்று புதிதாக சமைக்கப்படுகிறது. சுத்தமான சமையலறை, தரமான பொருட்கள்!">Every
+                    dish is freshly cooked on the day. Clean kitchen, quality ingredients — your guests will ask for
+                    more!</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z" />
+                    </svg>
+                </div>
+                <h4 data-en="Easy to Reach Us" data-ta="எளிதாக தொடர்பு கொள்ளலாம்">Easy to Reach Us</h4>
+                <p data-en="Just send us a WhatsApp message! We reply quickly and guide you through every step of planning your event."
+                    data-ta="WhatsApp செய்தி மட்டும் அனுப்புங்கள்! நாங்கள் விரைவாக பதில் கொடுத்து திட்டமிட உதவுவோம்.">
+                    Just send us a WhatsApp message! We reply quickly and guide you through every step of planning your
+                    event.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                    </svg>
+                </div>
+                <h4 data-en="500+ Happy Customers" data-ta="500+ மகிழ்ந்த வாடிக்கையாளர்கள்">50+ Happy Customers</h4>
+                <p data-en="Hundreds of families have trusted us and they keep coming back. Your happiness is our greatest reward!"
+                    data-ta="நூற்றுக்கணக்கான குடும்பங்கள் நம்பியுள்ளனர் மற்றும் மீண்டும் வருகின்றனர். உங்கள் மகிழ்ச்சி எங்களுக்கு சிறந்த பரிசு!">
+                    Hundreds of families have trusted us and they keep coming back. Your happiness is our greatest
+                    reward!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how">
+        <div class="sec-eyebrow"><span data-en="Simple Process" data-ta="எளிய செயல்முறை">Simple Process</span></div>
+        <h2 class="sec-title" data-en="How to Book Us?" data-ta="எங்களை எப்படி புக் செய்வது?">How to Book Us?</h2>
+        <p class="sec-desc" data-en="It is very simple — just 4 easy steps to plan your perfect event!"
+            data-ta="மிகவும் எளிது — உங்கள் சரியான நிகழ்வை திட்டமிட 4 எளிய படிகள்!">It is very simple — just 4 easy
+            steps to plan your perfect event!</p>
+        <div class="gold-bar"></div>
+        <div class="steps-row">
+            <div class="step-item">
+                <div class="step-num">1</div>
+                <svg class="step-icon" viewBox="0 0 24 24">
+                    <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z" />
+                </svg>
+                <h4 data-en="Contact Us" data-ta="தொடர்பு கொள்ளுங்கள்">Contact Us</h4>
+                <p data-en="Send us a WhatsApp message or call us. Tell us the type of event and date."
+                    data-ta="WhatsApp செய்தி அனுப்புங்கள் அல்லது அழையுங்கள். நிகழ்வின் வகை மற்றும் தேதி தெரிவியுங்கள்.">
+                    Send us a WhatsApp message or call us. Tell us the type of event and date.</p>
+            </div>
+            <div class="step-item">
+                <div class="step-num">2</div>
+                <svg class="step-icon" viewBox="0 0 24 24">
+                    <path
+                        d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z" />
+                </svg>
+                <h4 data-en="We Discuss" data-ta="நாங்கள் பேசுவோம்">We Discuss</h4>
+                <p data-en="We talk with you about your needs — food menu, mascots, decoration style, number of guests."
+                    data-ta="உங்கள் தேவைகள் பற்றி பேசுவோம் — உணவு, மாஸ்கட், அலங்காரம், விருந்தினர்கள் எண்ணிக்கை.">We
+                    talk with you about your needs — food menu, mascots, decoration style, number of guests.</p>
+            </div>
+            <div class="step-item">
+                <div class="step-num">3</div>
+                <svg class="step-icon" viewBox="0 0 24 24">
+                    <path
+                        d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z" />
+                </svg>
+                <h4 data-en="We Plan" data-ta="நாங்கள் திட்டமிடுவோம்">We Plan</h4>
+                <p data-en="We prepare everything perfectly and give you a clear price quote — no surprises!"
+                    data-ta="அனைத்தையும் சரியாக தயாரித்து தெளிவான விலை மதிப்பீடு கொடுப்போம் — ஆச்சரியங்கள் இல்லை!">We
+                    prepare everything perfectly and give you a clear price quote — no surprises!</p>
+            </div>
+            <div class="step-item">
+                <div class="step-num">4</div>
+                <svg class="step-icon" viewBox="0 0 24 24">
+                    <path
+                        d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm4.24 16L12 15.45 7.77 18l1.12-4.81-3.73-3.23 4.92-.42L12 5l1.92 4.53 4.92.42-3.73 3.23L16.23 18z" />
+                </svg>
+                <h4 data-en="Enjoy Your Event!" data-ta="நிகழ்வை ரசியுங்கள்!">Enjoy Your Event!</h4>
+                <p data-en="Relax and enjoy! We handle every detail on the day so you can celebrate stress-free."
+                    data-ta="ஓய்வெடுத்து ரசியுங்கள்! அந்த நாளில் ஒவ்வொரு விவரத்தையும் நாங்கள் கவனிப்போம்.">Relax and
+                    enjoy! We handle every detail on the day so you can celebrate stress-free.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- EVENTS -->
+    <section class="events" id="events">
+        <div class="sec-eyebrow"><span data-en="Events We Cover" data-ta="நாங்கள் செய்யும் நிகழ்வுகள்">Events We
+                Cover</span></div>
+        <h2 class="sec-title" data-en="Events We Specialise In" data-ta="நாங்கள் நிபுணத்துவம் பெற்ற நிகழ்வுகள்">Events
+            We Specialise In</h2>
+        <p class="sec-desc" data-en="We have successfully done all kinds of events. Yours could be next!"
+            data-ta="நாங்கள் அனைத்து வகையான நிகழ்வுகளையும் வெற்றிகரமாக செய்துள்ளோம். உங்கள் நிகழ்வு அடுத்ததாக இருக்கலாம்!">
+            We have successfully done all kinds of events. Yours could be next!</p>
+        <div class="gold-bar"></div>
+        <div class="events-grid">
+            <div class="ev-card">
+                <div class="ev-thumb wedding">
+                    <img src="images/event_wedding.png" alt="Wedding Event">
+                </div>
+                <div class="ev-info">
+                    <h4 data-en="Weddings" data-ta="திருமணங்கள்">Weddings</h4>
+                    <p data-en="Beautiful & memorable celebrations" data-ta="அழகான மற்றும் மறக்கமுடியாத கொண்டாட்டங்கள்">
+                        Beautiful & memorable celebrations</p>
+                </div>
+            </div>
+            <div class="ev-card">
+                <div class="ev-thumb birthday">
+                    <img src="images/event_birthday.png" alt="Birthday Party Event">
+                </div>
+                <div class="ev-info">
+                    <h4 data-en="Birthday Parties" data-ta="பிறந்தநாள் விழாக்கள்">Birthday Parties</h4>
+                    <p data-en="Fun parties for all ages!" data-ta="அனைத்து வயதினருக்கும் மகிழ்ச்சியான விழாக்கள்!">Fun
+                        parties for all ages!</p>
+                </div>
+            </div>
+            <div class="ev-card">
+                <div class="ev-thumb shop">
+                    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=500&q=60" alt="Shop Opening Event">
+                </div>
+                <div class="ev-info">
+                    <h4 data-en="Shop Opening" data-ta="கடை திறப்பு விழா">Shop Opening</h4>
+                    <p data-en="Grand opening with mascots" data-ta="மாஸ்கட் உடன் பிரம்மாண்ட திறப்பு விழா">Grand opening with mascots</p>
+                </div>
+            </div>
+            <div class="ev-card">
+                <div class="ev-thumb school">
+                    <img src="images/event_school.png" alt="School Event">
+                </div>
+                <div class="ev-info">
+                    <h4 data-en="School Events" data-ta="பள்ளி நிகழ்வுகள்">School Events</h4>
+                    <p data-en="Fun mascots and food for kids"
+                        data-ta="குழந்தைகளுக்கு மகிழ்ச்சியான மாஸ்கட் மற்றும் உணவு">Fun mascots and food for kids</p>
+                </div>
+            </div>
+            <div class="ev-card">
+                <div class="ev-thumb reception">
+                    <img src="images/event_reception.png" alt="Reception Event">
+                </div>
+                <div class="ev-info">
+                    <h4 data-en="Reception / Sangeet" data-ta="வரவேற்பு / சங்கீத்">Reception / Sangeet</h4>
+                    <p data-en="Grand celebrations with style" data-ta="பிரம்மாண்ட கொண்டாட்டங்கள்">Grand celebrations
+                        with style</p>
+                </div>
+            </div>
+            <div class="ev-card">
+                <div class="ev-thumb college">
+                    <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=500&q=60"
+                        alt="College Event">
+                </div>
+                <div class="ev-info">
+                    <h4 data-en="College Events" data-ta="கல்லூரி நிகழ்வுகள்">College Events</h4>
+                    <p data-en="Exciting culturals & fests" data-ta="உற்சாகமான கலாச்சார விழாக்கள்">Exciting culturals &
+                        fests</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials">
+        <div class="sec-eyebrow"><span data-en="Customer Reviews" data-ta="வாடிக்கையாளர் மதிப்புரைகள்">Customer
+                Reviews</span></div>
+        <h2 class="sec-title" data-en="What Our Customers Say" data-ta="எங்கள் வாடிக்கையாளர்கள் என்ன சொல்கிறார்கள்">What
+            Our Customers Say</h2>
+        <p class="sec-desc" data-en="Real words from real happy families who celebrated with us."
+            data-ta="எங்களுடன் கொண்டாடிய மகிழ்ச்சியான குடும்பங்களின் உண்மையான வார்த்தைகள்.">Real words from real happy
+            families who celebrated with us.</p>
+        <div class="gold-bar"></div>
+        <div class="testi-grid">
+            <div class="testi-card">
+                <svg class="testi-quote" viewBox="0 0 24 24">
+                    <path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z" />
+                </svg>
+                <div class="stars">★★★★★</div>
+                <p data-en="Mahesh bhai made our daughter's birthday so special! The teddy bear mascot was amazing and the food was incredibly tasty. All our guests were so impressed!"
+                    data-ta="மகேஷ் அண்ணன் எங்கள் மகளின் பிறந்தநாளை மிகவும் சிறப்பாக்கினார்! டெடி பியர் மாஸ்கட் அற்புதமாக இருந்தது மற்றும் உணவு மிகவும் சுவையாக இருந்தது. எங்கள் விருந்தினர்கள் மிகவும் ஆச்சரியப்பட்டார்கள்!">
+                    Mahesh bhai made our daughter's birthday so special! The teddy bear mascot was amazing and the food
+                    was incredibly tasty. All our guests were so impressed!</p>
+                <div class="testi-author">
+                    <div class="testi-avatar">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="testi-name">Priya Rajendran</div>
+                        <div class="testi-event" data-en="Birthday Party – Chennai" data-ta="பிறந்தநாள் விழா – சென்னை">
+                            Birthday Party – Chennai</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testi-card">
+                <svg class="testi-quote" viewBox="0 0 24 24">
+                    <path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z" />
+                </svg>
+                <div class="stars">★★★★★</div>
+                <p data-en="We booked them for our annual company event. Everything was on time, perfectly organised and very professional. The catering was delicious. Will definitely book again!"
+                    data-ta="எங்கள் ஆண்டு நிறுவன நிகழ்வுக்கு புக் செய்தோம். எல்லாமே நேரமாக, சரியாக ஒழுங்கமைக்கப்பட்டு மிகவும் தொழில்முறையாக இருந்தது. கேட்டரிங் சுவையாக இருந்தது. மீண்டும் புக் செய்வோம்!">
+                    We booked them for our annual company event. Everything was on time, perfectly organised and very
+                    professional. The catering was delicious. Will definitely book again!</p>
+                <div class="testi-author">
+                    <div class="testi-avatar">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="testi-name">Suresh Kumar</div>
+                        <div class="testi-event" data-en="Corporate Event – Coimbatore"
+                            data-ta="நிறுவன நிகழ்வு – கோயம்புத்தூர்">Corporate Event – Coimbatore</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testi-card">
+                <svg class="testi-quote" viewBox="0 0 24 24">
+                    <path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z" />
+                </svg>
+                <div class="stars">★★★★★</div>
+                <p data-en="Our wedding was truly a dream come true! The decoration was breathtaking, the food was absolutely delicious, and the entire team was so warm and kind. Thank you Mahesh Teddy Events!"
+                    data-ta="எங்கள் திருமணம் உண்மையிலேயே ஒரு கனவு நனவாயிற்று! அலங்காரம் மிளிர்ந்தது, உணவு மிகவும் சுவையாக இருந்தது மற்றும் குழு மிகவும் அன்பாக இருந்தனர். நன்றி மகேஷ் டெடி இவென்ட்ஸ்!">
+                    Our wedding was truly a dream come true! The decoration was breathtaking, the food was absolutely
+                    delicious, and the entire team was so warm and kind. Thank you Mahesh Teddy Events!</p>
+                <div class="testi-author">
+                    <div class="testi-avatar">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="testi-name">Meena & Ravi</div>
+                        <div class="testi-event" data-en="Wedding – Madurai" data-ta="திருமணம் – மதுரை">Wedding –
+                            Madurai</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="contact">
+        <svg class="cta-deco tl" viewBox="0 0 400 400">
+            <circle cx="200" cy="200" r="190" stroke="#E8A020" stroke-width="1" fill="none" />
+            <circle cx="200" cy="200" r="130" stroke="#E8A020" stroke-width="1" fill="none" />
+            <circle cx="200" cy="200" r="70" stroke="#E8A020" stroke-width="1" fill="none" />
+        </svg>
+        <svg class="cta-deco br" viewBox="0 0 350 350">
+            <circle cx="175" cy="175" r="165" stroke="#E8A020" stroke-width="1" fill="none" />
+            <circle cx="175" cy="175" r="110" stroke="#E8A020" stroke-width="1" fill="none" />
+        </svg>
+        <h2 data-en="Ready to Make Your Event Unforgettable?" data-ta="உங்கள் நிகழ்வை மறக்கமுடியாததாக்க தயாரா?">Ready to
+            Make Your Event Unforgettable?</h2>
+        <p class="cta-p"
+            data-en="Contact us right now on WhatsApp! We will give you the best price and plan every detail for you. Fast, easy, and hassle-free!"
+            data-ta="இப்போதே WhatsApp-ல் தொடர்பு கொள்ளுங்கள்! சிறந்த விலை கொடுத்து அனைத்தையும் திட்டமிடுவோம். வேகமாக, எளிதாக, சிக்கலின்றி!">
+            Contact us right now on WhatsApp! We will give you the best price and plan every detail for you. Fast, easy,
+            and hassle-free!</p>
+        <a class="cta-phone-btn" href="tel:+919597826939">
+            <svg viewBox="0 0 24 24">
+                <path
+                    d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+            </svg>
+            95978 26939
+        </a>
+        <br>
+        <div class="cta-btns">
+            <a class="btn-wa"
+                href="https://wa.me/919597826939?text=Hello%20Mahesh%20Teddy%20Events!%20I%20want%20to%20know%20the%20pricing%20for%20my%20event.%20Please%20help%20me!"
+                target="_blank">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.135.566 4.14 1.547 5.881L.057 23.457l5.73-1.502A11.964 11.964 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.954 0-3.773-.586-5.293-1.588l-.376-.232-3.404.893.908-3.32-.245-.39A9.961 9.961 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" />
+                </svg>
+                <span data-en="WhatsApp for Price Now!" data-ta="இப்போதே விலை கேட்க WhatsApp!">WhatsApp for Price
+                    Now!</span>
+            </a>
+        </div>
+        <div class="cta-hint">
+            <svg viewBox="0 0 24 24">
+                <path
+                    d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm4.24 16L12 15.45 7.77 18l1.12-4.81-3.73-3.23 4.92-.42L12 5l1.92 4.53 4.92.42-3.73 3.23L16.23 18z" />
+            </svg>
+            <span data-en="We usually reply within 5 minutes!" data-ta="பொதுவாக 5 நிமிடங்களில் பதில் அனுப்புவோம்!">We
+                usually reply within 5 minutes!</span>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-logo">
+            <img src="images/teddy1.png" alt="Mahesh Teddy Events Logo">
+            <span data-en="Mahesh Teddy Events" data-ta="மகேஷ் டெடி இவென்ட்ஸ்">Mahesh Teddy Events</span>
+        </div>
+        <p data-en="Mascot Service · Catering · Full Event Planning"
+            data-ta="மாஸ்கட் சேவை · கேட்டரிங் · முழு நிகழ்வு திட்டமிடல்">Mascot Service · Catering · Full Event Planning
+        </p>
+        <p data-en="Tamil Nadu, India" data-ta="தமிழ்நாடு, இந்தியா">Tamil Nadu, India</p>
+        <div class="footer-divider"></div>
+        <div class="footer-socials">
+            <a href="tel:+919597826939">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+                </svg>
+                <span data-en="Call Us" data-ta="அழைக்க">Call Us</span>
+            </a>
+            <a href="https://wa.me/919597826939?text=Hello%20I%20want%20to%20book%20an%20event" target="_blank">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M12.01 2.01C6.48 2.01 2 6.49 2 12.02c0 1.83.49 3.56 1.35 5.12L2.01 22l4.98-1.31c1.5.8 3.19 1.23 4.98 1.23 5.53 0 10.01-4.48 10.01-10.01S17.54 2.01 12.01 2.01zM17.47 16.3c-.23.65-1.33 1.23-1.87 1.3-.53.07-1.2.22-3.83-.87-3.17-1.32-5.18-4.57-5.34-4.78-.15-.22-1.27-1.69-1.27-3.23 0-1.54.8-2.31 1.09-2.61.28-.3.62-.38.83-.38.22 0 .44 0 .63.01.21.01.48-.08.74.55.28.66.95 2.33 1.04 2.51.08.18.14.4.03.62-.11.22-.17.36-.33.55-.17.18-.36.4-.51.55-.17.16-.35.34-.15.68.2.34.88 1.45 1.89 2.35 1.3 1.15 2.38 1.5 2.73 1.66.35.16.55.14.75-.1.21-.24.87-1.01 1.11-1.36.23-.35.47-.29.79-.17.33.12 2.07.98 2.43 1.16.36.18.6.27.69.43.09.16.09.93-.14 1.58z" />
+                </svg>
+                <span data-en="WhatsApp" data-ta="வாட்ஸ்அப்">WhatsApp</span>
+            </a>
+            <a href="https://www.instagram.com/mahesh_teddy_events?igsh=aHplMGl3ajVieTA0" target="_blank">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+                </svg>
+                <span data-en="Instagram" data-ta="இன்ஸ்டாகிராம்">Instagram</span>
+            </a>
+        </div>
+        <p class="footer-copy"
+            data-en="© 2025 Mahesh Teddy Events. All rights reserved. Made with ❤️ for our customers."
+            data-ta="© 2025 மகேஷ் டெடி இவென்ட்ஸ். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை. எங்கள் வாடிக்கையாளர்களுக்காக ❤️ உடன் உருவாக்கப்பட்டது.">
+            © 2026 Mahesh Teddy Events. All rights reserved. Made with ❤️ for our customers.</p>
+    </footer>
+
+    <!-- FLOATING WA -->
+    <a class="float-wa"
+        href="https://wa.me/919597826939?text=Hello%20Mahesh%20Teddy%20Events!%20I%20want%20to%20know%20the%20pricing%20for%20my%20event!"
+        target="_blank">
+        <svg viewBox="0 0 24 24">
+            <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.135.566 4.14 1.547 5.881L.057 23.457l5.73-1.502A11.964 11.964 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.954 0-3.773-.586-5.293-1.588l-.376-.232-3.404.893.908-3.32-.245-.39A9.961 9.961 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" />
+        </svg>
+        <span class="wa-label" data-en="Get Price" data-ta="விலை கேளுங்கள்">Get Price</span>
+    </a>
+
+    <script>
+        let isTamil = false;
+
+        function toggleLang() {
+            isTamil = !isTamil;
+            const lang = isTamil ? 'ta' : 'en';
+            document.getElementById('langText').textContent = isTamil ? 'English' : 'தமிழ்';
+            document.documentElement.lang = isTamil ? 'ta' : 'en';
+
+            document.querySelectorAll('[data-en]').forEach(el => {
+                const val = el.getAttribute('data-' + lang);
+                if (val) {
+                    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                        el.placeholder = val;
+                    } else {
+                        el.textContent = val;
+                    }
+                }
+                // Toggle Tamil font class
+                if (isTamil) {
+                    el.style.fontFamily = "'Noto Sans Tamil', sans-serif";
+                } else {
+                    el.style.fontFamily = '';
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>
